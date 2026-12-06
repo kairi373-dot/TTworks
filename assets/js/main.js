@@ -24,23 +24,24 @@ if(stickerGrid&&stickerFilters&&stickers.length){
   function selectSeries(category,series){
     currentCategory=category;currentSeries=series;renderSeries();renderStickers();
   }
+  const categoryShort={"釣り人シリーズ":"釣り","猫シリーズ":"猫","三国志シリーズ":"三国志","コーギー":"コーギー","ナース":"ナース"};
   function renderRepresentatives(){
     stickerGrid.replaceChildren();
     const seen=new Map();
-    stickers.forEach(s=>{const key=s.category+"|"+s.series;if(s.series&&!seen.has(key))seen.set(key,s);});
+    stickers.forEach(s=>{if(!seen.has(s.category))seen.set(s.category,s);});
     seen.forEach(rep=>{
-      const count=stickers.filter(s=>s.category===rep.category&&s.series===rep.series).length;
+      const count=stickers.filter(s=>s.category===rep.category).length;
       const article=document.createElement("article");article.className="sticker-card";
       const a=document.createElement("a");a.className="sticker-art";a.href="#sticker-catalog";
       const img=new Image();img.alt=rep.title;img.src=rep.image;img.loading="lazy";img.width=240;img.height=240;
       img.onerror=()=>a.replaceChildren(fallback(rep.title));a.append(img);
-      a.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,rep.series);});
+      a.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,"すべて");});
       const body=document.createElement("div");body.className="sticker-card-copy";
-      const label=document.createElement("p");label.className="sticker-category";label.textContent=rep.category+"｜"+rep.series;
-      const h=document.createElement("h3");h.textContent=rep.series;
+      const label=document.createElement("p");label.className="sticker-category";label.textContent=rep.category;
+      const h=document.createElement("h3");h.textContent=categoryShort[rep.category]||rep.category;
       const p=document.createElement("p");p.textContent="代表作："+rep.title+"（全"+count+"作品）";
-      const buy=document.createElement("a");buy.className="sticker-buy";buy.href="#sticker-catalog";buy.textContent="このシリーズをすべて見る →";
-      buy.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,rep.series);});
+      const buy=document.createElement("a");buy.className="sticker-buy";buy.href="#sticker-catalog";buy.textContent="この種類をすべて見る →";
+      buy.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,"すべて");});
       body.append(label,h,p,buy);article.append(a,body);stickerGrid.append(article);
     });
     stickerFilters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===currentCategory)));
