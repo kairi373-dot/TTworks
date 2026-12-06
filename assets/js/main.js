@@ -21,7 +21,32 @@ if(stickerGrid&&stickerFilters&&stickers.length){
       stickerSeries.append(b);
     });
   }
+  function selectSeries(category,series){
+    currentCategory=category;currentSeries=series;renderSeries();renderStickers();
+  }
+  function renderRepresentatives(){
+    stickerGrid.replaceChildren();
+    const seen=new Map();
+    stickers.forEach(s=>{const key=s.category+"|"+s.series;if(s.series&&!seen.has(key))seen.set(key,s);});
+    seen.forEach(rep=>{
+      const count=stickers.filter(s=>s.category===rep.category&&s.series===rep.series).length;
+      const article=document.createElement("article");article.className="sticker-card";
+      const a=document.createElement("a");a.className="sticker-art";a.href="#sticker-catalog";
+      const img=new Image();img.alt=rep.title;img.src=rep.image;img.loading="lazy";img.width=240;img.height=240;
+      img.onerror=()=>a.replaceChildren(fallback(rep.title));a.append(img);
+      a.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,rep.series);});
+      const body=document.createElement("div");body.className="sticker-card-copy";
+      const label=document.createElement("p");label.className="sticker-category";label.textContent=rep.category+"｜"+rep.series;
+      const h=document.createElement("h3");h.textContent=rep.series;
+      const p=document.createElement("p");p.textContent="代表作："+rep.title+"（全"+count+"作品）";
+      const buy=document.createElement("a");buy.className="sticker-buy";buy.href="#sticker-catalog";buy.textContent="このシリーズをすべて見る →";
+      buy.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,rep.series);});
+      body.append(label,h,p,buy);article.append(a,body);stickerGrid.append(article);
+    });
+    stickerFilters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===currentCategory)));
+  }
   function renderStickers(){
+    if(currentCategory==="すべて"&&currentSeries==="すべて"){renderRepresentatives();return;}
     const visible=stickers.filter(s=>(currentCategory==="すべて"||s.category===currentCategory)&&(currentSeries==="すべて"||s.series===currentSeries));
     stickerGrid.replaceChildren();
     visible.forEach(s=>{
