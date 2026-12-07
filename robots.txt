@@ -22,4 +22,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://kairi373-dot.github.io/TTworks/sitemap.xml
+Sitemap: https://tthworks.jp/sitemap.xml
