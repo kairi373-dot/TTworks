@@ -727,7 +727,6 @@ window.TTWORKS_DATA={
   {name:"UP-T",url:"https://market.up-t.jp/creator/6ab9b3caf0396",note:"オリジナルグッズ（マーケット）"},
   {name:"オリジナルショップ",url:"https://tthworks.designstore.jp/",note:"オリジナルグッズ（公式ショップ）"},
   {name:"Instagram（釣り）",url:"https://www.instagram.com/tete_turi/",note:"釣りの投稿とグッズ紹介"},
-  {name:"Threads（釣り）",url:"https://www.threads.net/@tete_turi",note:"釣りの投稿とグッズ紹介"},
-  {name:"X",url:"",note:"Official X"}
+  {name:"Threads（釣り）",url:"https://www.threads.net/@tete_turi",note:"釣りの投稿とグッズ紹介"}
  ]
 };
