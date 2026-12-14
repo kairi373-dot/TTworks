@@ -39,7 +39,7 @@ if(stickerGrid&&stickerFilters&&stickers.length){
       const body=document.createElement("div");body.className="sticker-card-copy";
       const label=document.createElement("p");label.className="sticker-category";label.textContent=rep.category;
       const h=document.createElement("h3");h.textContent=categoryShort[rep.category]||rep.category;
-      const p=document.createElement("p");p.textContent="代表作："+rep.title+"（全"+count+"作品）";
+      const p=document.createElement("p");p.innerHTML="代表作："+rep.title+"<span style=\"white-space:nowrap\">（全"+count+"作品）</span>";
       const buy=document.createElement("a");buy.className="sticker-buy";buy.href="#sticker-catalog";buy.textContent="この種類をすべて見る →";
       buy.addEventListener("click",e=>{e.preventDefault();selectSeries(rep.category,"すべて");});
       body.append(label,h,p,buy);article.append(a,body);stickerGrid.append(article);
