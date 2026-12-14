@@ -15,11 +15,30 @@
 .part-card p{margin:0}
 .work-status{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:#7a4b12;background:#f7e8c9;border-radius:999px;padding:3px 10px;margin-bottom:8px}
 .tail-note{border-left:4px solid #b02a24;padding:4px 0 4px 16px;margin:20px 0}
+.amane-hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid #e8ded2}
+.amane-hero img{width:100%;height:auto;display:block}
+.amane-hero-copy{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:36%;color:#3d2f28}
+.amane-hero-copy .catch{font-size:clamp(1.5rem,3.2vw,2.6rem);font-weight:800;line-height:1.35;margin:0 0 14px;text-shadow:0 1px 10px rgba(255,250,240,.9)}
+.amane-hero-copy p{margin:0 0 18px;line-height:1.9;text-shadow:0 1px 8px rgba(255,250,240,.9)}
+@media (max-width:700px){.amane-hero{overflow:visible;border:none}.amane-hero img{border-radius:12px;border:1px solid #e8ded2}.amane-hero-copy{position:static;transform:none;max-width:none;padding:16px 4px 0}}
+.farewell{position:relative;border-radius:16px;overflow:hidden;border:1px solid #e8ded2}
+.farewell img{width:100%;height:auto;display:block}
+.farewell-copy{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:34%;color:#fdf6ec}
+.farewell-copy .catch{font-size:clamp(1.3rem,2.6vw,2.1rem);font-weight:800;line-height:1.4;margin:0 0 16px;text-shadow:0 2px 12px rgba(20,10,40,.65)}
+@media (max-width:700px){.farewell{overflow:visible;border:none}.farewell img{border-radius:12px;border:1px solid #e8ded2}.farewell-copy{position:static;transform:none;max-width:none;color:#3d2f28;padding:16px 4px 0}.farewell-copy .catch{text-shadow:none}}
+.guide-wrap{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:28px;align-items:center}
+@media (max-width:700px){.guide-wrap{grid-template-columns:1fr}}
+.guide-wrap figure{margin:0}
+.guide-wrap img{width:100%;height:auto;display:block}
+.qa{border-bottom:1px solid #e8ded2;padding:14px 2px}
+.qa b{display:block;color:#b02a24;margin-bottom:6px}
+.qa p{margin:0}
+
 </style>
 </head><body>
 <header class="site-header"><a class="logo" href="index.html">TTworks<span>.</span></a><button class="menu-button" aria-expanded="false" aria-controls="nav">MENU</button><nav id="nav" class="nav"><a href="index.html#products">PRODUCTS</a><a href="index.html#stickers">LINE STICKERS</a><a href="index.html#about">ABOUT</a><a href="index.html#shop">SHOP &amp; SOCIAL</a></nav></header>
 <main id="top">
-<section class="hero"><div class="hero-copy"><p class="eyebrow">ORIGINAL CHARACTER</p><h1>天狐音<br><em class="amane-accent">あまね</em></h1><p class="lead">白髪と狐耳の、狐巫女。<br>頭の横に提げた狐面と、袖口と裾の赤い三角文様が目印です。<br>普段のしっぽは一本。神通力を解放すると、九尾になります。</p><a class="button" href="#works">あまねの作品を見る</a><a class="hero-secondary" href="index.html">TTworks トップへ →</a></div></section>
+<section class="section" style="padding-top:28px"><div class="amane-hero"><img src="assets/images/01-hero-nine-tails.webp" alt="九尾の天狐音が、青い子狐の式神2匹とともに神社の鳥居の前に立つメインビジュアル" width="1920" height="1080"><div class="amane-hero-copy"><p class="catch">あなたの日々に、<br>福を呼ぶ。</p><p>天狐音（あまね）は、幸運を届け、邪気を祓う狐巫女。普段は一尾、神通力を解放すると九尾になります。</p><a class="button" href="#works">あまねの作品を見る</a></div></div></section>
 <section class="section"><p class="eyebrow">DESIGN SHEET</p><h2>設定画</h2><p class="section-intro">通常版（一本尾）と、神通力解放版（九尾）。どちらの姿も正式なあまねです。</p>
 <figure class="amane-figure"><img src="assets/images/amane-tail1.jpg" alt="天狐音（あまね）設定画・通常版：白髪ロングに狐耳、白衣と緋袴の巫女装束、しっぽは一本" loading="lazy"><figcaption>通常版 ― しっぽは一本、先端だけ金色に色づきます。</figcaption></figure>
 <figure class="amane-figure"><img src="assets/images/amane-tail9.jpg" alt="天狐音（あまね）設定画・九尾版：神通力を解放し、九本のしっぽが扇状に広がった姿" loading="lazy"><figcaption>解放版 ― 神通力を解放すると九尾に。</figcaption></figure>
@@ -31,7 +50,19 @@
 <li><b>装束</b>白衣×緋袴の巫女装束、金の帯締めに紙垂、御幣、黒足袋に下駄</li>
 <li><b>しっぽ</b>通常は一本（先端が金色）。神通力の解放で九尾</li>
 </ul>
+<figure class="amane-figure"><img src="assets/images/02-profile-one-tail.webp" alt="神社の縁側で一尾のしっぽを抱えて座る、普段の天狐音" width="1448" height="1086" loading="lazy"><figcaption>普段のあまね ― 神社の縁側で、自分のしっぽを抱えてひと休み。</figcaption></figure>
 <div class="tail-note"><p>あまねを見分ける記名パーツは2つ。<strong>狐面を頭の横に提げること（赤い房付き）</strong>と、<strong>袖口と裾の赤い三角文様</strong>。どの作品でも、この2つは外しません。</p></div>
+</section>
+<section class="section"><p class="eyebrow">POWER</p><h2>九つの尾に宿る、福を呼ぶ力</h2><p class="section-intro">神通力を解放したあまねは、九尾の姿で邪気を祓います。掲げる金の宝珠は幸運を呼び込む要の神器。青い子狐の式神2匹が、そばで力を貸します。</p>
+<figure class="amane-figure"><img src="assets/images/03-power-nine-tails.webp" alt="金の宝珠を掲げ、青い子狐の式神2匹とともに邪気を祓う九尾の天狐音" width="1448" height="1086" loading="lazy"><figcaption>神通力の解放 ― 九つの尾の先端まで、力が満ちていきます。</figcaption></figure>
+</section>
+<section class="section"><p class="eyebrow">GUIDE</p><h2>天狐音について</h2>
+<div class="guide-wrap"><figure><img src="assets/images/04-faq-one-tail.webp" alt="ウインクをして指を口元に当てる天狐音（背景透過）" width="1312" height="1199" loading="lazy"></figure>
+<div>
+<div class="qa"><b>Q. しっぽはどうして増えるの？</b><p>普段は一尾。神通力を解放すると九尾になります。九尾は本気のときの姿です。</p></div>
+<div class="qa"><b>Q. あまねの見分け方は？</b><p>頭の横に提げた狐面（赤い房付き）と、袖口と裾の赤い三角文様。この2つが記名パーツです。</p></div>
+<div class="qa"><b>Q. そばにいる青い子狐は？</b><p>あまねの式神です。無口だけど優秀で、ドジなあまねの世話を焼いてくれています。</p></div>
+</div></div>
 </section>
 <section id="works" class="section"><p class="eyebrow">WORKS</p><h2>あまねの作品</h2><p class="section-intro">LINEスタンプ、着せ替え、グッズへ展開中です。</p>
 <div class="parts-grid">
@@ -42,6 +73,7 @@
 <p style="margin-top:24px"><a class="button" href="https://store.line.me/stickershop/author/5220284/ja" target="_blank" rel="noopener noreferrer">LINE STOREでTTworksの作品を見る →</a></p>
 </section>
 <section class="section about"><p class="eyebrow">ABOUT TTworks</p><h2>楽しいを、作品に。</h2><p>天狐音は、TTworksのオリジナルキャラクターです。釣り・三国志・猫・コーギーなど、TTworksの他のキャラクターたちと一緒に育てていきます。</p><div class="character-tags"><span>FOX SHRINE MAIDEN</span><span>ORIGINAL</span><span>TTHworks</span></div></section>
+<section class="section"><div class="farewell"><img src="assets/images/05-farewell-one-tail.webp" alt="夕暮れの鳥居の前で手を振る天狐音と、足元の子狐2匹" width="1672" height="941" loading="lazy"><div class="farewell-copy"><p class="catch">また、福を見つけに<br>来てね。</p><a class="button" href="#works">あまねの作品を見る</a></div></div></section>
 </main>
 <footer><a class="logo" href="index.html">TTworks<span>.</span></a><p>Character Goods &amp; Stickers</p><small>© <span id="year"></span> TTworks</small></footer>
 <script>const b=document.querySelector(".menu-button"),n=document.querySelector(".nav");b?.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o))});n?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b?.setAttribute("aria-expanded","false")}));document.getElementById("year").textContent=new Date().getFullYear();</script>
