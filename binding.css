@@ -1,0 +1,37 @@
+/* Autumn candidate: content placed below untouched scenery. */
+.binding-content{color:#f1ead7;max-width:1040px;margin:28px auto 0;padding:28px clamp(18px,3vw,38px) 32px;background:#25342b;border:1px solid #556153;border-radius:12px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;line-height:1.75;min-width:0;}
+.binding-content h2{font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-size:clamp(25px,3vw,36px);font-weight:500;line-height:1.45;letter-spacing:.045em;margin:0 0 12px;overflow-wrap:anywhere;}
+.binding-content h3{font-size:clamp(16px,2vw,21px);font-weight:650;line-height:1.5;margin:0 0 7px;overflow-wrap:anywhere;}
+.binding-content p{margin:0 0 16px;overflow-wrap:anywhere;}
+.binding-content .sub{color:#dfd3b9;font-size:1rem;}
+.binding-content .loc-lead,.binding-content .lead{font-size:1rem;color:#e7e3d5;max-width:72ch;}
+.binding-content .nowrap{white-space:normal;display:inline-block;max-width:100%;}
+.binding-content .mini-cards{display:grid;gap:13px;margin:18px 0 12px;}
+.binding-content .card{display:block;color:#f6edda;text-decoration:none;background:#19251f;border:1px solid #53634f;border-radius:9px;overflow:hidden;min-width:0;}
+.binding-content a.card:hover,.binding-content a.card:focus-visible{border-color:#e5ce9b;}
+.binding-content .card.row{display:grid;grid-template-columns:clamp(88px,24%,176px) minmax(0,1fr);align-items:stretch;}
+.binding-content .card .thumb{display:block;min-width:0;min-height:90px;aspect-ratio:4/3;background:#1a231d;position:relative;overflow:hidden;}
+.binding-content .card.row .thumb{aspect-ratio:auto;height:100%;}
+.binding-content .card .thumb img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:contain;}
+.binding-content .card .thumb-iryo img{object-fit:cover;}
+.binding-content .card-body{padding:17px 20px;align-self:center;min-width:0;}
+.binding-content .card-body p{margin:0;color:#d4d7c7;font-size:.91rem;}
+.binding-content .status{display:inline-block;color:#e3d3a9;font-size:.75rem;font-weight:600;letter-spacing:.03em;margin-bottom:6px;}
+.binding-content .status.soon{color:#dad3bc;}
+.binding-content .thumb.motif{background:linear-gradient(160deg,#314339,#1d3027);position:relative;}
+.binding-content .thumb.motif::before{content:"";position:absolute;inset:19% 25%;border:1px solid #dbd1ac80;border-radius:50%;background:radial-gradient(ellipse,#eee0a766,transparent 67%);}
+.binding-content .thumb.motif::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#b0ae8834 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,#b0ae8826 0 1px,transparent 1px 15px);}
+.binding-content .zukan-label{font-size:1.12rem;font-weight:600;margin:26px 0 14px;}
+.binding-content .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.binding-content .work.card h3,.binding-content .work.card p,.binding-content .work.card .no{display:block;margin:6px 13px 8px;}
+.binding-content .work.card .no{font-size:.8rem;color:#e0cd9a;}
+.binding-content .work.card h3{font-size:1rem;}
+.binding-content .work.card p{font-size:.86rem;color:#c5d1bd;margin-bottom:13px;}
+.binding-content .todo-note,.binding-content .binding-pending{display:block;color:#d9c5a1;font-size:.82rem;margin:10px 0;}
+.binding-content .related-links,.binding-content .finale-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
+.binding-content .related-links a,.binding-content .finale-links a,.binding-content .binding-action,.binding-content .pending-link.button{display:inline-flex;min-height:44px;align-items:center;color:#f7ecd5;border:1px solid #89977d;padding:9px 14px;border-radius:7px;text-decoration:none;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+.binding-content .pending-link.button{opacity:.75;}
+.binding-content a:focus-visible{outline:2px solid #ffe7a8;outline-offset:3px;}
+.binding-content .remote-image-unavailable{display:block;padding:16px;color:#d1c7b0;font-size:.85rem;}
+@media(max-width:700px){.binding-content{margin:18px auto 0;padding:18px 12px 20px}.binding-content .cards{grid-template-columns:repeat(2,minmax(0,1fr));}.binding-content .card.row{grid-template-columns:minmax(84px,29%) minmax(0,1fr)}.binding-content .card-body{padding:12px 10px;}.binding-content .card-body p{font-size:.86rem;}.binding-content .work.card h3{font-size:.96rem;}}
+@media(max-width:340px){.binding-content .cards{grid-template-columns:1fr;}}

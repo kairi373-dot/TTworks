@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>本殿・天狐音の棲家｜天狐音の世界</title>
+<link rel="stylesheet" href="./scene.css">
+<link rel="stylesheet" href="./ear-layer.css">
+<link rel="stylesheet" href="./preview-integration.css">
+<link rel="stylesheet" href="../binding.css">
+<link rel="stylesheet" href="./omikuji-binding.css">
+</head>
+<body class="honden-bound">
+<main class="scene" id="scene" data-mode="day" data-view="fallback" data-motion="off">
+  <img class="fallback" id="fallback" src="./fallback/shrine-day-static.webp" alt="御神木と本殿の前に天狐音、籤筒と式神がいる昼の風景">
+  <div class="artboard" id="artboard" aria-label="御神木と本殿の前に立つ天狐音。一尾と二匹の式神、おみくじ">
+    <img class="backdrop backdrop-day" src="./assets/shrine-day.webp" alt="" draggable="false">
+    <img class="backdrop backdrop-night" src="./assets/shrine-night.webp" alt="" draggable="false">
+    <div class="ground-shadow amane-shadow" aria-hidden="true"></div>
+    <div class="ground-shadow omikuji-shadow" aria-hidden="true"></div>
+    <div class="amane-stack" id="amane-stack">
+      <img class="tail" id="tail" src="./assets/hp-amane-tail.webp" alt="" draggable="false">
+      <img class="amane" id="amane" src="./assets/hp-amane-chara-no-ears.webp" alt="天狐音" draggable="false">
+      <img class="ears" id="ears" src="./assets/hp-amane-ears.webp" alt="" draggable="false">
+      <img class="eyes" id="eyes" src="./assets/hp-amane-eyes.webp" alt="" draggable="false">
+    </div>
+    <div class="omikuji-stack">
+      <img class="omikuji" id="omikuji" src="./assets/hp-omikuji.webp" alt="おみくじの籤筒" draggable="false">
+      <a class="basket-link" href="#omikuji-panel" aria-label="おみくじを引く場所へ移動"></a>
+    </div>
+    <div class="shikigami-stack">
+      <img class="shikigami" id="shikigami" src="./assets/hp-amane-shikigami.webp" alt="二匹の淡青色の式神" draggable="false">
+    </div>
+  </div>
+  <header class="verification-ui" id="verification-ui">
+    <div class="heading">
+      <a class="back-to-map" href="../index.html#spot-honden"><span aria-hidden="true">‹</span> 世界へ戻る</a>
+      <h1>天狐音の棲家</h1>
+      <p id="status" role="status" class="sr-only">本殿</p>
+    </div>
+    <nav class="audit-controls" hidden aria-label="非公開検証用の切替">
+      <button type="button" data-select-mode="auto" aria-pressed="true">実時刻</button>
+      <button type="button" data-select-mode="day" aria-pressed="false">昼</button>
+      <button type="button" data-select-mode="night" aria-pressed="false">月夜</button>
+      <button type="button" id="pause" aria-pressed="false">静止</button>
+    </nav>
+  </header>
+  <noscript><p class="no-script">昼の静止画を表示しています。</p></noscript>
+</main>
+<section class="shrine-lower" aria-label="本殿の紹介とおみくじ">
+<div class="fortune-panel" id="omikuji-panel">
+      <h2>あまねの おみくじ</h2>
+      <p class="o-lead">1日1回、今日の福を引いてみて。凶はないから、安心してね。</p>
+      <div class="omikuji-flex">
+        <div class="omikuji-main">
+          <div class="omikuji-fallback">
+            <span class="tier">今日の福言葉</span>
+            <span class="word">大福 ― 笑う門に、福来たる。</span>
+          </div>
+          <button class="omikuji-btn" type="button" disabled hidden="" aria-controls="omikuji-result">おみくじを引く</button>
+          <div class="omikuji-result" aria-live="polite" id="omikuji-result">
+            <span class="tier">今日の運勢</span>
+            <span class="word"></span>
+            <img class="nine" src="../assets/cards/amane-nine-tails.webp" alt="九尾の天狐音（あまね）" width="1200" height="1200" decoding="async">
+            <p class="msg"></p>
+            <p class="lucky"></p>
+          </div>
+          <p class="omikuji-note" aria-live="polite"></p>
+        </div>
+        <!-- 式神・籤筒は上の承認済みレイヤーに一本化。 -->
+        </div>
+    </div>
+<section class="binding-content"><p class="shrine-tagline">古の社に、福を呼ぶ</p><h2>山の社から、<br><span class="nowrap">海の社まで。</span></h2><p class="lead">ここは、天狐音（あまね）が暮らす古の社の山頂。下には森と泉、里と城下町、港と海辺の神社まで、TTworksのキャラクターたちの世界が続いています。スクロールは、山を下る小さな旅。</p><a class="binding-action" href="../places/pilgrimage-path.html">旅をはじめる</a></section>
+</section>
+<script src="./scene.js"></script>
+<script src="./omikuji.js"></script>
+</body>
+</html>

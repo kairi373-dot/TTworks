@@ -1,0 +1,20 @@
+/* Batch 3: approved original coordinates; ears only. */
+.ears {
+  z-index: 3;
+  transform-origin: 74.8% 13.1%;
+  transform: rotate(var(--ear-angle, 0deg));
+}
+.scene[data-motion="on"] .ears {
+  animation: ear-sway 6.4s ease-in-out infinite;
+}
+@keyframes ear-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .ears {
+    animation: none !important;
+    transform: rotate(0deg) !important;
+  }
+}

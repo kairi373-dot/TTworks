@@ -1,0 +1,47 @@
+:root { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif; color: #fff9ed; color-scheme: dark; background: #14211e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+.scene { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; isolation: isolate; background: #14211e; }
+.fallback { position: absolute; inset: 0; width:100%; height:100%; object-fit:cover; object-position:77% 50%; }
+.artboard { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; transform-origin: 0 0; display: none; }
+.scene[data-view="layers"] .artboard { display:block; }
+.scene[data-view="layers"] .fallback { visibility:hidden; }
+.artboard img { display: block; user-select: none; pointer-events: none; }
+.backdrop { position: absolute; inset: 0; width: 1536px; height: 1024px; object-fit: cover; }
+.backdrop-day { opacity: 1; }
+.backdrop-night { opacity: 0; }
+.scene[data-mode="night"] .backdrop-day { opacity:0; }
+.scene[data-mode="night"] .backdrop-night { opacity:1; }
+.amane-stack { position: absolute; width:1920px; height:1280px; left:348px; top:482px; transform-origin:0 0; transform:scale(.405); }
+.amane-stack img { position:absolute; top:0; left:0; width:1920px; height:1280px; }
+.tail { z-index:1; left:-26px!important; transform-origin:1607px 693px; transform:rotate(var(--tail-angle, 0deg)); }
+.amane { z-index:2; }
+.eyes { z-index:3; opacity:var(--eyes-opacity,0); }
+.omikuji-stack { position:absolute; width:800px; height:800px; left:1098px; top:803px; transform-origin:0 0; transform:scale(.18); }
+.omikuji { position:absolute; inset:0; width:800px; height:800px; }
+.shikigami-stack { position:absolute; width:1920px; height:1280px; left:778px; top:583px; transform-origin:0 0; transform:scale(.262); }
+.shikigami { position:absolute; inset:0; width:1920px; height:1280px; }
+.ground-shadow { position:absolute; border-radius:50%; background:radial-gradient(ellipse at center, rgba(14,18,16,.49) 0%, rgba(12,16,14,.18) 49%, rgba(0,0,0,0) 72%); pointer-events:none;}
+.amane-shadow { left:885px; top:936px; width:121px; height:25px; }
+.omikuji-shadow { left:1130px; top:933px; width:76px; height:16px; }
+.scene[data-mode="night"] .ground-shadow { opacity:.65; }
+/* Fixed night-only rendering adjustment. Not animated; original PNG files remain unmodified. */
+.scene[data-mode="night"] .amane-stack, .scene[data-mode="night"] .omikuji-stack { filter: brightness(.84) saturate(.90); }
+.scene[data-motion="on"] .tail { animation: tail-sway 4.8s ease-in-out infinite; }
+.scene[data-motion="on"] .eyes { animation: blink 5.4s linear infinite; }
+.scene[data-motion="on"] .shikigami { animation: fox-hover 5.6s ease-in-out infinite; }
+@keyframes tail-sway { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(5deg); } }
+@keyframes blink { 0%,80%,88%,100% { opacity:0; } 83%,85% { opacity:1; } }
+@keyframes fox-hover { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-24px); } }
+.verification-ui { position:absolute; z-index:5; top:max(16px, env(safe-area-inset-top)); left:max(18px, env(safe-area-inset-left)); right:18px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; pointer-events:none; }
+.heading { text-shadow:0 1px 8px #000, 0 1px 2px #000; }
+.heading h1 { margin:0; font-weight:500; font-family:"Hiragino Mincho ProN", "Noto Serif CJK JP", serif; letter-spacing:.1em; font-size:clamp(22px,2.7vw,38px); }
+.heading p {font-size:12px; margin:6px 0 0; letter-spacing:.04em; color:#ffffed;}
+.audit-controls { pointer-events:auto; display:flex; gap:3px; align-items:center; flex-wrap:wrap; padding:5px; border:1px solid rgba(245,239,214,.36); border-radius:12px; background:#18251dcc; backdrop-filter:blur(9px); }
+.audit-controls button { font:inherit; font-size:12px; padding:9px 12px; cursor:pointer; border:0; color:#e8e7db; background:none; border-radius:8px; white-space:nowrap;}
+.audit-controls button[aria-pressed="true"] { background:#e7dbb9; color:#243328; }
+.audit-controls button:focus-visible { outline:2px solid #fff4c7; outline-offset:2px; }
+.no-script { position:absolute; top:15px; right:15px; background:#152019d9; padding:8px; }
+@media(max-width:600px) { .verification-ui { flex-direction:column; top:max(14px, env(safe-area-inset-top)); left:14px; right:14px; } .heading h1 {font-size:25px;} .audit-controls button { padding:8px 10px; } }
+@media(prefers-reduced-motion:reduce) { .scene[data-motion="on"] .tail, .scene[data-motion="on"] .eyes, .scene[data-motion="on"] .shikigami { animation:none; } }
+.verification-ui[hidden] { display:none; }

@@ -1,0 +1,66 @@
+:root{color-scheme:dark;--ink:#f4ebd7;--surface:#18231f;--muted:#d8d2bf;--line:#778276;--accent:#e9d3a2;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;}
+*{box-sizing:border-box;}
+html,body{margin:0;min-height:100%;width:100%;}
+body{background:var(--surface);color:var(--ink);}
+.map-page{background:#16211c;}
+.world-map{position:relative;width:100%;margin:0;padding:0;line-height:0;}
+.panorama{display:block;width:100%;height:auto;}
+.hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);min-width:44px;min-height:44px;transform:translate(-50%,-50%);background:transparent;display:block;cursor:pointer;border:none;text-decoration:none;scroll-margin-top:28vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.hotspot:focus-visible{outline:2px solid #ffebad;outline-offset:3px;border-radius:5px;}
+.place-page{background:radial-gradient(ellipse at 50% 0,#2d3b30,#121b17 75%);min-height:100vh;min-height:100dvh;}
+.place{width:100%;max-width:1640px;margin:0 auto;padding:24px 28px 26px;}
+.place-header{max-width:1280px;margin:0 auto 18px;display:flex;align-items:center;gap:22px;min-height:42px;}
+.back-to-map{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;min-height:44px;padding:7px 12px;border:1px solid #78857584;border-radius:8px;white-space:nowrap;}
+.back-to-map span{font-size:25px;line-height:1;color:var(--accent);}
+.back-to-map:hover,.back-to-map:focus-visible{color:#fff8e6;border-color:var(--accent);outline:none;}
+.back-to-map:focus-visible{outline:2px solid #ffebad;outline-offset:3px;}
+.place-header h1{font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif;letter-spacing:.08em;font-weight:500;font-size:clamp(23px,2.6vw,37px);line-height:1.4;margin:0;overflow-wrap:anywhere;min-width:0;}
+.scene-image{width:min(100%,calc((100vh - 108px) * 1.5));width:min(100%,calc((100dvh - 108px) * 1.5));max-width:1536px;margin:0 auto;line-height:0;box-shadow:0 14px 44px #07130c68;overflow:hidden;border-radius:5px;}
+.scene-image img{display:block;width:100%;height:auto;object-fit:contain;}
+[hidden]{display:none !important;}
+@media(max-width:600px){
+ .place{padding:14px 12px 24px;}
+ .place-header{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px;}
+ .place-header h1{font-size:24px;}
+ .scene-image{width:100%;border-radius:3px;box-shadow:none;}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;}}
+
+/* Batch 4: map hints only. The panorama and all existing tap boxes stay untouched. */
+.world-map .hotspot-hint{
+ position:absolute;left:50%;bottom:calc(50% + 12px);transform:translateX(-50%);
+ max-width:calc(100vw - 16px);padding:5px 9px;border-radius:4px;
+ background:rgba(19,29,24,.88);color:#fff5dc;font-size:12px;font-weight:500;
+ line-height:1.35;letter-spacing:.04em;white-space:nowrap;
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .18s ease,visibility 0s linear .18s;
+}
+.world-map .hotspot::after{content:none;pointer-events:none;}
+@media (hover:hover) and (pointer:fine){
+ .world-map .hotspot:hover .hotspot-hint,.world-map .hotspot:focus-visible .hotspot-hint{
+  opacity:1;visibility:visible;transition-delay:0s;
+ }
+ .world-map .hotspot:hover,.world-map .hotspot:focus-visible{z-index:2;}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:480px){
+ /* Narrow mouse-driven windows: keep side labels inside the panorama. */
+ .world-map :is(#spot-mystic-forest,#spot-onsen,#spot-shopping-street) .hotspot-hint{left:0;transform:none;}
+ .world-map :is(#spot-coastal-shrine,#spot-hospital,#spot-harbor-fishing,#spot-central-station) .hotspot-hint{left:auto;right:0;transform:none;}
+ .world-map #spot-sacred-tree .hotspot-hint{top:calc(50% + 12px);bottom:auto;}
+}
+@media (hover:none), (pointer:coarse){
+ .world-map .hotspot-hint{display:none;}
+ .world-map .hotspot::after{
+  content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:#fff6c8;box-shadow:0 0 4px 1px #fff4c2,0 0 12px 4px #e9cb78a6;
+  opacity:.8;animation:map-firefly 4.2s ease-in-out infinite;
+ }
+ .world-map .hotspot:nth-of-type(3n+1)::after{animation-delay:-1.4s;}
+ .world-map .hotspot:nth-of-type(3n+2)::after{animation-delay:-2.8s;}
+}
+@keyframes map-firefly{0%,100%{opacity:.65;}50%{opacity:.92;}}
+@media(prefers-reduced-motion:reduce){
+ .world-map .hotspot-hint{transition:none;}
+ .world-map .hotspot::after{animation:none;opacity:.68;}
+}

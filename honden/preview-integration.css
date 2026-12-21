@@ -1,0 +1,7 @@
+/* Existing artwork positions and animation CSS remain untouched. */
+.audit-controls[hidden] { display:none !important; }
+.sr-only { position:absolute !important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.back-to-map { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; margin:0 0 12px; border:1px solid #ece4ce80; border-radius:9px; background:#203329c2; color:#fff9ed; text-decoration:none; font:500 13px/1.2 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif; pointer-events:auto; }
+.back-to-map span { font-size:20px; line-height:15px; }
+.back-to-map:focus-visible { outline:2px solid #fff4cf; outline-offset:3px; }
+.verification-ui .heading h1 { margin:0; }
