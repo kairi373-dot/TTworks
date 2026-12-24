@@ -1,6 +1,9 @@
-/* あまねの占い処 MVP試作 — 外部フォント・外部リクエストなし */
+/* あまねの占い処 夜デザイン — 外部フォント・外部リクエストなし */
 :root {
   --paper: #faf6ee;
+  --night: #1c2340;        /* 夜の藍 */
+  --night-deep: #12172c;
+  --gold-light: #e9cf8a;
   --ink: #26221c;
   --muted: #5c5546;
   --accent: #8c2f2f;       /* 緋 */
@@ -16,7 +19,8 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: linear-gradient(180deg, var(--night-deep) 0%, var(--night) 340px, #262f52 100%);
+  background-color: var(--night-deep);
   color: var(--ink);
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   line-height: 1.8;
@@ -25,25 +29,33 @@ body {
 
 .site-header {
   text-align: center;
-  padding: 2rem 1rem 1rem;
-  border-bottom: 3px double var(--gold);
+  padding: 1rem 1rem 0.5rem;
 }
-.site-header h1 { margin: 0.2em 0; font-size: 1.9rem; letter-spacing: 0.12em; }
+.header-art-wrap { position: relative; max-width: 1080px; margin: 0.6rem auto 0; }
+.header-art {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--gold); border-radius: 10px;
+}
+.site-header h1 {
+  position: absolute; left: 0; right: 0; bottom: 0.35em;
+  margin: 0; font-size: 1.9rem; letter-spacing: 0.14em;
+  color: #fdf6dd; text-shadow: 0 2px 10px rgba(10, 12, 26, 0.9), 0 0 2px rgba(10, 12, 26, 0.9);
+}
 .badge {
   display: inline-block; margin: 0; padding: 0.1em 0.8em;
   border: 1px solid var(--accent); color: var(--accent-dark);
   border-radius: 999px; font-size: 0.8rem; letter-spacing: 0.1em;
 }
-.intro { color: var(--muted); max-width: 38em; margin: 0.5em auto 0; }
+.intro { color: #ddd6c0; max-width: 38em; margin: 0.7em auto 0; }
 .nowrap { white-space: nowrap; }
 .back-nav { text-align: left; max-width: 880px; margin: 0 auto; }
 .back-link {
   display: inline-block; padding: 0.35em 1.1em;
-  border: 1.5px solid var(--accent); border-radius: 999px;
-  color: var(--accent-dark); background: var(--card-bg);
+  border: 1.5px solid var(--gold); border-radius: 999px;
+  color: var(--gold-light); background: rgba(18, 23, 44, 0.55);
   text-decoration: none; font-weight: bold; letter-spacing: 0.05em;
 }
-.back-link:hover { background: var(--accent); color: #fff; }
+.back-link:hover { background: var(--gold); color: var(--night-deep); }
 .site-footer .back-nav { text-align: center; margin-bottom: 0.8em; }
 
 main { max-width: 880px; margin: 0 auto; padding: 1rem; }
@@ -58,7 +70,11 @@ main { max-width: 880px; margin: 0 auto; padding: 1rem; }
   background: var(--card-bg); border: 1px solid var(--border);
   border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0;
 }
-.panel h2 { margin-top: 0; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+.panel h2 {
+  margin-top: 0; font-size: 1.3rem;
+  background: linear-gradient(90deg, var(--indigo), #3a4670);
+  color: var(--gold-light); border-radius: 6px; padding: 0.35em 0.7em;
+}
 
 fieldset { border: 1px solid var(--border); border-radius: 8px; margin: 0.8rem 0; }
 legend { padding: 0 0.4em; color: var(--accent-dark); }
@@ -93,10 +109,10 @@ input.num-seimei { width: 5.4em; min-width: 5.4em; } /* 総格 2桁＋プレー�
 
 button.primary {
   font: inherit; cursor: pointer;
-  background: var(--accent); color: #fff;
-  border: none; border-radius: 8px; padding: 0.6em 1.6em; letter-spacing: 0.08em;
+  background: var(--indigo); color: var(--gold-light);
+  border: 1px solid var(--gold); border-radius: 8px; padding: 0.6em 1.6em; letter-spacing: 0.08em;
 }
-button.primary:hover:not(:disabled) { background: var(--accent-dark); }
+button.primary:hover:not(:disabled) { background: #3a4670; }
 button.primary:disabled { background: #b9b0a0; cursor: not-allowed; }
 button:focus-visible, input:focus-visible, select:focus-visible, .card-back:focus-visible {
   outline: 3px solid var(--focus); outline-offset: 2px;
@@ -154,14 +170,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, .card-back:focu
 .tarot-card .orientation { color: var(--accent-dark); font-size: 0.9rem; margin: 0; }
 .tarot-card .card-text { text-align: left; font-size: 0.95rem; }
 
-.site-footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2.5rem; font-size: 0.92rem; }
+.site-footer { text-align: center; color: #b9b294; padding: 1.5rem 1rem 2.5rem; font-size: 0.92rem; }
+.site-footer a { color: var(--gold-light); }
 .site-footer .small { font-size: 0.8rem; }
 
 @media (max-width: 560px) {
   .tarot-result-grid { grid-template-columns: 1fr; }
   .card-face { aspect-ratio: auto; min-height: 9rem; max-width: 260px; margin: 0 auto; }
   .card-face.has-image { aspect-ratio: 2 / 3; min-height: 0; }
-  .site-header h1 { font-size: 1.55rem; }
+  .site-header h1 { font-size: 1.45rem; bottom: 0.25em; }
   .panel { padding: 1rem 0.8rem; }
 }
 
