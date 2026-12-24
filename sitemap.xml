@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://tthworks.jp/</loc>
-    <lastmod>2026-12-11</lastmod>
-  </url>
-  <url>
-    <loc>https://tthworks.jp/amane.html</loc>
-    <lastmod>2026-12-14</lastmod>
-  </url>
+  <url><loc>https://tthworks.jp/</loc></url>
+  <url><loc>https://tthworks.jp/amane.html</loc></url>
+  <url><loc>https://tthworks.jp/honden/</loc></url>
+  <url><loc>https://tthworks.jp/places/bamboo-grove.html</loc></url>
+  <url><loc>https://tthworks.jp/places/castle-town.html</loc></url>
+  <url><loc>https://tthworks.jp/places/castle-training.html</loc></url>
+  <url><loc>https://tthworks.jp/places/central-station.html</loc></url>
+  <url><loc>https://tthworks.jp/places/coastal-shrine.html</loc></url>
+  <url><loc>https://tthworks.jp/places/harbor-fishing.html</loc></url>
+  <url><loc>https://tthworks.jp/places/hospital.html</loc></url>
+  <url><loc>https://tthworks.jp/places/hyojo.html</loc></url>
+  <url><loc>https://tthworks.jp/places/morning-market.html</loc></url>
+  <url><loc>https://tthworks.jp/places/mountain-village.html</loc></url>
+  <url><loc>https://tthworks.jp/places/mystic-forest.html</loc></url>
+  <url><loc>https://tthworks.jp/places/mystic-spring.html</loc></url>
+  <url><loc>https://tthworks.jp/places/night-market.html</loc></url>
+  <url><loc>https://tthworks.jp/places/onsen.html</loc></url>
+  <url><loc>https://tthworks.jp/places/pilgrimage-path.html</loc></url>
+  <url><loc>https://tthworks.jp/places/sacred-tree.html</loc></url>
+  <url><loc>https://tthworks.jp/places/shopping-street.html</loc></url>
+  <url><loc>https://tthworks.jp/places/waterfall.html</loc></url>
 </urlset>
