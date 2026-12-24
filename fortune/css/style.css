@@ -36,6 +36,15 @@ body {
 }
 .intro { color: var(--muted); max-width: 38em; margin: 0.5em auto 0; }
 .nowrap { white-space: nowrap; }
+.back-nav { text-align: left; max-width: 880px; margin: 0 auto; }
+.back-link {
+  display: inline-block; padding: 0.35em 1.1em;
+  border: 1.5px solid var(--accent); border-radius: 999px;
+  color: var(--accent-dark); background: var(--card-bg);
+  text-decoration: none; font-weight: bold; letter-spacing: 0.05em;
+}
+.back-link:hover { background: var(--accent); color: #fff; }
+.site-footer .back-nav { text-align: center; margin-bottom: 0.8em; }
 
 main { max-width: 880px; margin: 0 auto; padding: 1rem; }
 
