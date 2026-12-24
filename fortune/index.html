@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="狐巫女・天狐音（あまね）の占い処。生年月日から長期の流れを読む数秘術・九星気学の総合鑑定と、聞きたいことに寄せて結論から次の一歩まで読み解くタロット三枚引きの本格鑑定。入力した情報はこの端末の中だけで使います。">
+<title>あまね占い処｜TTHworks</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TTworks">
+<meta property="og:title" content="あまね占い処｜TTHworks">
+<meta property="og:description" content="狐巫女・天狐音（あまね）の占い処。数秘術・九星気学の総合鑑定と、質問に寄せて読み解くタロット三枚引きの本格鑑定。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://tthworks.jp/fortune/">
+<meta property="og:image" content="https://tthworks.jp/assets/images/01-hero-nine-tails.webp">
+<link rel="canonical" href="https://tthworks.jp/fortune/">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>あまねの占い処</h1>
+  <p class="intro">ようこそ、占い処へ。わらわは<span class="nowrap">天狐音（あまね）</span>。<br>
+  生年月日から長期の流れを読み、カードで今の足元を照らす、二つの鑑定を用意しておる。<br>
+  入れた日付はこの端末の中だけで読み、どこへも送らぬ。安心しておくれ。</p>
+</header>
+
+<main>
+  <div class="notice" role="note">
+    <strong>お約束と注意書き</strong>
+    <p>占いは伝統的な解釈による読み物です。医療・投資・就職など大切な判断は、占いだけで決めず専門家にも相談してください。</p>
+    <p>入力した生年月日などは、このページのメモリの中だけで使います。保存も送信もせず、再読み込みすると消えます。</p>
+  </div>
+
+  <p id="data-error" class="error" role="alert" hidden>読み込みに失敗しました。必要なファイルが同じフォルダ構成で揃っているか確認して、ページを開き直してください。</p>
+
+  <!-- A. 人生総合鑑定ライト -->
+  <section class="panel" id="section-a" aria-labelledby="heading-a">
+    <h2 id="heading-a">一、人生総合鑑定（ライト）</h2>
+    <p>数秘術と九星気学で、長期のテーマと、これから3つの年の流れを読む。</p>
+    <form id="form-a" novalidate>
+      <fieldset>
+        <legend>生年月日（必須）</legend>
+        <div class="date-row">
+          <label>年 <input type="number" class="num num-year" id="birth-year" inputmode="numeric" min="1900" max="2100" placeholder="1990" required></label>
+          <label>月 <input type="number" class="num num-md" id="birth-month" inputmode="numeric" min="1" max="12" placeholder="5" required></label>
+          <label>日 <input type="number" class="num num-md" id="birth-day" inputmode="numeric" min="1" max="31" placeholder="15" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>姓名判断（任意）</legend>
+        <label>総格の画数 <input type="number" class="num num-seimei" id="seimei-total" inputmode="numeric" min="1" max="81" placeholder="例：24"></label>
+        <p class="hint">画数の数え方や吉凶の配分は流派により異なります。ここでは目安としてのみ表示します。未入力なら姓名判断は省略します。</p>
+      </fieldset>
+      <p id="form-a-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="primary">鑑定する</button>
+    </form>
+    <div id="result-a" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <!-- B. タロット -->
+  <section class="panel" id="section-b" aria-labelledby="heading-b">
+    <h2 id="heading-b">二、タロット（三枚引き）</h2>
+    <p>大アルカナ22枚から、伏せたまま3枚を選ぶ。位置は過去・現在・未来。<br>
+    山札の並びと正逆は、始めた時点で決めてある。結果を見てから引き直すことはしない。</p>
+    <p>聞きたいことを一つ選んでおくれ。選んだ質問に寄せて、結論から次の一歩まで読み解く本格鑑定じゃ。</p>
+    <div class="tarot-controls">
+      <label>テーマ
+        <select id="tarot-theme">
+          <option value="仕事">仕事</option>
+          <option value="恋愛">恋愛</option>
+          <option value="金運">金運</option>
+          <option value="人間関係">人間関係</option>
+          <option value="全体運">全体運</option>
+        </select>
+      </label>
+      <label>質問
+        <select id="tarot-question"></select>
+      </label>
+      <button type="button" id="tarot-start" class="primary">タロットを始める</button>
+    </div>
+    <p id="tarot-status" class="hint" aria-live="polite">「タロットを始める」を押すと、22枚の伏せ札が並びます。</p>
+    <div id="tarot-grid" class="tarot-grid" role="group" aria-label="伏せたタロットカード"></div>
+    <div id="result-b" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <!-- C. 統合表示 -->
+  <section class="panel" id="section-c" aria-labelledby="heading-c">
+    <h2 id="heading-c">三、統合鑑定</h2>
+    <p>総合鑑定（長期）とタロット（今）の両方が終わると、並べて読むことができる。点数や的中率は出さない。</p>
+    <button type="button" id="integration-show" class="primary" disabled>統合鑑定を表示する</button>
+    <div id="result-c" class="result" aria-live="polite" hidden></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>今日の福を引くおみくじは、<a href="../honden/">本殿・天狐音の棲家</a>にあります。</p>
+  <p>占いは伝統的な解釈による読み物です。医療・投資・就職など大切な判断は、占いだけで決めず専門家にも相談してください。</p>
+  <p class="small">©TTHworks</p>
+</footer>
+
+<script src="data/numerology.js"></script>
+<script src="data/kyusei.js"></script>
+<script src="data/tarot.js"></script>
+<script src="data/seimei.js"></script>
+<script src="data/integration.js"></script>
+<script src="data/reading.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/reading.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* 初期化ウォッチドッグ：app.js まで含め読み込みに失敗しても、無反応で終わらせない */
+setTimeout(function () {
+  if (!window.__fortuneAppReady) {
+    var b = document.getElementById("data-error");
+    if (b && b.hidden) {
+      b.textContent = "初期化に失敗しました。dataフォルダのJSファイルと js/engine.js、js/app.js が同じフォルダ構成で揃っているか確認して、ページを開き直してください。";
+      b.hidden = false;
+    }
+  }
+}, 2000);
+</script>
+</body>
+</html>

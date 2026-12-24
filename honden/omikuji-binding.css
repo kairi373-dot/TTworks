@@ -22,6 +22,10 @@ html,body.honden-bound{height:auto;min-height:100%;overflow:auto;overflow-x:hidd
 .fortune-panel .nine{display:none;width:min(260px,100%);height:auto;margin:14px auto;}
 .fortune-panel .nine.show{display:block;}
 .fortune-panel .omikuji-fallback{background:#19271f;border:1px solid #b9a876;border-radius:10px;padding:16px 18px;}
+/* 占い処への導線パネル（おみくじパネルの下に並べる） */
+.honden-bound .fortune-panel.uranai-panel{margin-top:18px;border-radius:12px;}
+.fortune-panel .uranai-link{display:inline-block;background:#e8d6a9;color:#243226;border:1px solid transparent;border-radius:8px;padding:13px 26px;font-weight:700;font-size:1rem;text-decoration:none;min-height:44px;font-family:inherit}
+.fortune-panel .uranai-link:focus-visible{outline:2px solid #fff4cf;outline-offset:3px;}
 /* Only basket shake from the source draw behavior; original scene animation declarations untouched. */
 .honden-bound .omikuji-stack.shaking .omikuji{animation:binding-tube-shake .9s ease-in-out;}
 @keyframes binding-tube-shake{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}

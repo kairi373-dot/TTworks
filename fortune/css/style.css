@@ -1,0 +1,161 @@
+/* あまねの占い処 MVP試作 — 外部フォント・外部リクエストなし */
+:root {
+  --paper: #faf6ee;
+  --ink: #26221c;
+  --muted: #5c5546;
+  --accent: #8c2f2f;       /* 緋 */
+  --accent-dark: #6d2222;
+  --gold: #a5802c;
+  --indigo: #2e3550;
+  --card-bg: #fffdf7;
+  --border: #d8cfb8;
+  --focus: #1f5fa8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.site-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  border-bottom: 3px double var(--gold);
+}
+.site-header h1 { margin: 0.2em 0; font-size: 1.9rem; letter-spacing: 0.12em; }
+.badge {
+  display: inline-block; margin: 0; padding: 0.1em 0.8em;
+  border: 1px solid var(--accent); color: var(--accent-dark);
+  border-radius: 999px; font-size: 0.8rem; letter-spacing: 0.1em;
+}
+.intro { color: var(--muted); max-width: 38em; margin: 0.5em auto 0; }
+.nowrap { white-space: nowrap; }
+
+main { max-width: 880px; margin: 0 auto; padding: 1rem; }
+
+.notice {
+  background: #f3ecd9; border: 1px solid var(--gold);
+  border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0;
+}
+.notice p { margin: 0.3em 0; }
+
+.panel {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0;
+}
+.panel h2 { margin-top: 0; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+
+fieldset { border: 1px solid var(--border); border-radius: 8px; margin: 0.8rem 0; }
+legend { padding: 0 0.4em; color: var(--accent-dark); }
+.date-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.date-row label, fieldset label { display: inline-flex; align-items: center; gap: 0.4em; }
+input[type="number"], select {
+  font: inherit; padding: 0.35em 0.5em; max-width: 8em;
+  border: 1px solid var(--muted); border-radius: 6px; background: #fff; color: var(--ink);
+}
+/* 数値入力欄：入力した数字が欄の中で切れないよう、桁数に応じた幅を明示する
+   （iOS実機で年4桁の末尾が欠けた不具合への対応、2026-12-23） */
+input.num {
+  font-size: 16px; /* iOSでフォーカス時に拡大されない下限 */
+  letter-spacing: 0;
+  text-align: center;
+  padding: 0.35em 0.25em;
+  flex: none;
+  -webkit-appearance: none;
+  appearance: none;
+  -moz-appearance: textfield;
+}
+input.num::-webkit-outer-spin-button,
+input.num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input.num-year { width: 5em; min-width: 5em; }      /* 4桁＋余白 */
+input.num-md { width: 3.6em; min-width: 3.6em; }    /* 月・日 2桁＋余白 */
+input.num-seimei { width: 5.4em; min-width: 5.4em; } /* 総格 2桁＋プレースホルダ「例：24」 */
+.hint { color: var(--muted); font-size: 0.9rem; }
+.error { color: var(--accent-dark); font-weight: bold; }
+
+button.primary {
+  font: inherit; cursor: pointer;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 8px; padding: 0.6em 1.6em; letter-spacing: 0.08em;
+}
+button.primary:hover:not(:disabled) { background: var(--accent-dark); }
+button.primary:disabled { background: #b9b0a0; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, .card-back:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+
+.result { margin-top: 1.2rem; border-top: 2px solid var(--gold); padding-top: 1rem; }
+.result h3 { color: var(--accent-dark); margin: 1em 0 0.3em; font-size: 1.15rem; }
+.result h4 { margin: 0.8em 0 0.2em; font-size: 1rem; color: var(--indigo); }
+.result .big-number { font-size: 1.6rem; color: var(--accent-dark); font-weight: bold; }
+.result dl { margin: 0.3em 0; }
+.result dt { font-weight: bold; color: var(--indigo); }
+.result dd { margin: 0 0 0.5em 1em; }
+.period { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 1rem; margin: 0.8rem 0; }
+.period h4 { margin-top: 0.2em; }
+.result-notice { background: #f3ecd9; border-radius: 6px; padding: 0.5rem 0.8rem; font-size: 0.92rem; }
+
+/* タロット */
+.tarot-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.tarot-grid {
+  display: grid; gap: 0.5rem; margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+}
+.card-back {
+  aspect-ratio: 5 / 8; border-radius: 6px; cursor: pointer;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(255, 226, 150, 0.55) 31%, transparent 33%),
+    repeating-linear-gradient(45deg, #343c5e 0 8px, #2e3550 8px 16px);
+  color: #ffe9a8; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s ease;
+}
+.card-back::after { content: "狐"; }
+.card-back:hover:not(:disabled) { transform: translateY(-3px); }
+.card-back:disabled { cursor: default; opacity: 0.35; }
+.card-back.picked { opacity: 1; border-color: var(--accent); background: var(--accent); }
+
+.tarot-result-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+.tarot-card { text-align: center; }
+.card-face {
+  aspect-ratio: 5 / 8; border: 2px solid var(--gold); border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf7, #f3ecd9);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.3rem;
+}
+.card-face .numeral { font-size: 0.85rem; letter-spacing: 0.2em; color: var(--muted); }
+.card-face .symbol { font-size: 2.2rem; color: var(--accent-dark); line-height: 1.2; }
+.card-face .card-name { font-weight: bold; }
+.card-face.reversed-face .symbol { transform: rotate(180deg); }
+/* カード絵入り（絵は2:3。逆位置は絵ごと180度回す。名前は絵の下に出す） */
+.card-face.has-image { aspect-ratio: 2 / 3; padding: 0; overflow: hidden; }
+.card-face .card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-face.reversed-face .card-img { transform: rotate(180deg); }
+.tarot-card .card-caption { font-weight: bold; margin: 0.4em 0 0; }
+.tarot-card .position { font-weight: bold; color: var(--indigo); margin: 0.4em 0 0.2em; }
+.tarot-card .orientation { color: var(--accent-dark); font-size: 0.9rem; margin: 0; }
+.tarot-card .card-text { text-align: left; font-size: 0.95rem; }
+
+.site-footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2.5rem; font-size: 0.92rem; }
+.site-footer .small { font-size: 0.8rem; }
+
+@media (max-width: 560px) {
+  .tarot-result-grid { grid-template-columns: 1fr; }
+  .card-face { aspect-ratio: auto; min-height: 9rem; max-width: 260px; margin: 0 auto; }
+  .card-face.has-image { aspect-ratio: 2 / 3; min-height: 0; }
+  .site-header h1 { font-size: 1.55rem; }
+  .panel { padding: 1rem 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
