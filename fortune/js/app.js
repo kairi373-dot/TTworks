@@ -273,6 +273,7 @@
       return;
     }
     state.tarotDone = true;
+    $("tarot-status").textContent = "3枚そろいました。鑑定結果は下をご覧ください。";
     /* 残りの伏せ札はもう選べない */
     var backs = $("tarot-grid").querySelectorAll(".card-back");
     backs.forEach(function (b) { b.disabled = true; });
